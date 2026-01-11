@@ -1,0 +1,339 @@
+/* 30 年代 Art Deco 风格首页样式 */
+
+.main {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.geometricPattern {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      var(--color-gold) 20px,
+      var(--color-gold) 40px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 20px,
+      var(--color-gold) 20px,
+      var(--color-gold) 40px
+    );
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 800px;
+}
+
+.artDecoBorder {
+  position: relative;
+  padding: 4rem 3rem;
+  border: 3px solid var(--color-border);
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.15) 0%,
+    rgba(26, 26, 46, 0.95) 50%,
+    rgba(15, 52, 96, 0.95) 100%
+  );
+  box-shadow: var(--shadow-art-deco);
+  backdrop-filter: blur(10px);
+}
+
+.artDecoBorder::before,
+.artDecoBorder::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--color-border);
+}
+
+.artDecoBorder::before {
+  top: -3px;
+  left: -3px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.artDecoBorder::after {
+  bottom: -3px;
+  right: -3px;
+  border-left: none;
+  border-top: none;
+}
+
+.title {
+  font-family: "Playfair Display", serif;
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: var(--color-text-accent);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  text-shadow: 
+    2px 2px 4px rgba(0, 0, 0, 0.8),
+    0 0 20px rgba(212, 175, 55, 0.5),
+    0 0 40px rgba(212, 175, 55, 0.3);
+  position: relative;
+  display: block;
+}
+
+.title::after {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-gold),
+    var(--color-gold-dark),
+    var(--color-gold),
+    transparent
+  );
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.subtitleContainer {
+  text-align: center;
+  margin: 2.5rem 0;
+}
+
+.subtitle {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--color-text-secondary);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.divider {
+  width: 150px;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-gold),
+    transparent
+  );
+  margin: 1rem auto;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+}
+
+.content {
+  text-align: center;
+  margin: 3rem 0;
+}
+
+.description {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.1rem;
+  color: var(--color-text-primary);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  letter-spacing: 0.5px;
+}
+
+.tenantInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--color-border-light);
+  margin: 2rem 0;
+}
+
+.tenantLabel {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.tenantValue {
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-text-accent);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 3rem;
+  flex-wrap: wrap;
+}
+
+.btnArtDeco {
+  background: linear-gradient(
+    135deg,
+    var(--color-gold) 0%,
+    var(--color-gold-dark) 100%
+  );
+  color: var(--color-bg-primary);
+  border: 2px solid var(--color-gold);
+  padding: 14px 40px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-art-deco);
+  position: relative;
+  overflow: hidden;
+}
+
+.btnArtDeco::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.btnArtDeco:hover::before {
+  left: 100%;
+}
+
+.btnArtDeco:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 8px 30px rgba(212, 175, 55, 0.5),
+    0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.btnArtDecoSecondary {
+  background: transparent;
+  color: var(--color-text-accent);
+  border: 2px solid var(--color-border);
+  padding: 14px 40px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btnArtDecoSecondary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: rgba(212, 175, 55, 0.1);
+  transition: width 0.3s ease;
+  z-index: -1;
+}
+
+.btnArtDecoSecondary:hover::before {
+  width: 100%;
+}
+
+.btnArtDecoSecondary:hover {
+  border-color: var(--color-gold-light);
+  color: var(--color-gold-light);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+.decorativeElements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sunburst {
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(
+    circle,
+    transparent 30%,
+    var(--color-gold) 30%,
+    var(--color-gold) 35%,
+    transparent 35%
+  );
+  opacity: 0.1;
+  transform: rotate(45deg);
+}
+
+.chevron {
+  position: absolute;
+  bottom: -50px;
+  left: -50px;
+  width: 200px;
+  height: 200px;
+  background: 
+    linear-gradient(45deg, transparent 40%, var(--color-gold) 40%, var(--color-gold) 45%, transparent 45%),
+    linear-gradient(-45deg, transparent 40%, var(--color-gold) 40%, var(--color-gold) 45%, transparent 45%);
+  opacity: 0.08;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .title {
+    font-size: 3rem;
+    letter-spacing: 2px;
+  }
+  
+  .artDecoBorder {
+    padding: 2.5rem 1.5rem;
+  }
+  
+  .buttonGroup {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .btnArtDeco,
+  .btnArtDecoSecondary {
+    width: 100%;
+  }
+}
