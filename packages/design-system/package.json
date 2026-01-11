@@ -2,27 +2,76 @@
   "name": "@shiftasa/design-system",
   "version": "0.1.0",
   "private": true,
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
   "exports": {
-    "./tokens": "./src/tokens/index.ts",
-    "./styles": "./src/styles/index.ts",
-    "./web": "./src/web/index.ts",
-    "./mobile": "./src/mobile/index.ts"
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./tokens": {
+      "import": {
+        "types": "./dist/tokens/index.d.ts",
+        "default": "./dist/tokens/index.mjs"
+      },
+      "require": {
+        "types": "./dist/tokens/index.d.ts",
+        "default": "./dist/tokens/index.cjs"
+      }
+    },
+    "./web": {
+      "import": {
+        "types": "./dist/web/index.d.ts",
+        "default": "./dist/web/index.mjs"
+      },
+      "require": {
+        "types": "./dist/web/index.d.ts",
+        "default": "./dist/web/index.cjs"
+      }
+    },
+    "./mobile": {
+      "import": {
+        "types": "./dist/mobile/index.d.ts",
+        "default": "./dist/mobile/index.mjs"
+      },
+      "require": {
+        "types": "./dist/mobile/index.d.ts",
+        "default": "./dist/mobile/index.cjs"
+      }
+    },
+    "./styles/web.css": "./src/styles/web.css"
   },
+  "files": [
+    "dist",
+    "src/styles"
+  ],
   "scripts": {
+    "build": "vite build && tsc --emitDeclarationOnly --outDir dist --skipLibCheck",
     "lint": "eslint .",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit --skipLibCheck"
   },
   "dependencies": {
-    "react": "^18.2.0"
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@types/react-native": "^0.73.0",
     "@types/node": "^20.10.0",
+    "@vitejs/plugin-react": "^4.3.4",
     "typescript": "^5.3.3"
   },
   "peerDependencies": {
-    "react": "^18.2.0"
+    "react": "^18.2.0",
+    "react-native": "*"
   }
 }

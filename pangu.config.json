@@ -1,0 +1,24 @@
+{
+  "projectName": "shiftasa",
+  "packageManager": "pnpm",
+  "demos": [
+    {
+      "name": "Mobile",
+      "value": "mobile",
+      "description": "Mobile 演示项目",
+      "package": "@shiftasa/mobile"
+    },
+    {
+      "name": "Web",
+      "value": "web",
+      "description": "Web 演示项目",
+      "package": "@shiftasa/web"
+    },
+    {
+      "name": "Design System",
+      "value": "design-system",
+      "description": "Design System 演示项目",
+      "package": "@shiftasa/demo-design"
+    }
+  ]
+}

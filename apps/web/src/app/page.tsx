@@ -1,9 +1,9 @@
 import { headers } from "next/headers";
 import styles from "./page.module.css";
 
-export default function HomePage() {
-  // 获取租户子域名
-  const headersList = headers();
+export default async function HomePage() {
+  // 获取租户子域名（Next.js 15: headers() 现在是异步的）
+  const headersList = await headers();
   const subdomain = headersList.get("x-tenant-subdomain") || "default";
 
   return (

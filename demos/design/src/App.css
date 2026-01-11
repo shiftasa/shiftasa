@@ -1,0 +1,133 @@
+.app {
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.app-header h1 {
+  margin-bottom: 1rem;
+}
+
+.app-header p {
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.app-main {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section {
+  margin-bottom: 4rem;
+  padding: 2rem;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-art-deco);
+}
+
+.section h2 {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--color-border);
+}
+
+/* 颜色展示 */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.color-group h3 {
+  font-family: var(--font-body, "Montserrat", sans-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-accent);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.color-swatch {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--color-border-light);
+  margin-bottom: 0.5rem;
+}
+
+.color-swatch-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.color-swatch-name {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.color-swatch-value {
+  font-family: monospace;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+/* 字体展示 */
+.typography-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.typography-demo > div {
+  padding: 1.5rem;
+  background: rgba(212, 175, 55, 0.05);
+  border: 1px solid var(--color-border-light);
+}
+
+.typography-demo h3 {
+  font-family: var(--font-body, "Montserrat", sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-accent);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.typography-demo p {
+  color: var(--color-text-primary);
+}
+
+/* 按钮展示 */
+.button-demo {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* 卡片展示 */
+.card-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.card-demo h3 {
+  margin-bottom: 1rem;
+}
+
+.card-demo p {
+  color: var(--color-text-primary);
+  line-height: 1.75;
+}
